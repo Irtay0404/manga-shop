@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:latest
+    container_name: manga_shop_mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      # Задаем имя пользователя и пароль для БД
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      # Сохранение данных в локальную папку
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
